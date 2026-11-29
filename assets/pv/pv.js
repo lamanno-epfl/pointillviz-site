@@ -1,7 +1,7 @@
-/*! PointillViz shared behaviour · pv.js · v1.1 (2026-10-23) · no dependencies
+/*! PointillViz shared behaviour · pv.js · no dependencies
  *
  * Load once, deferred:  <script src="assets/pv/pv.js" defer></script>
- * Everything is opt-in through markup (see WEB/shared/DESIGN_SYSTEM.md):
+ * Everything is opt-in through markup:
  *
  *   [data-pv-drawer-open="id"]   opens <dialog class="pv-drawer" id="id">
  *   [data-pv-drawer-close]       closes the drawer it sits in
@@ -14,7 +14,7 @@
  *   [data-placeholder="code|paper|trailer|install|…"]
  *                                not available yet: the click opens a toast
  *
- * Always on: the large-screen chrome scale (--k on <html>, CHROME.md §1),
+ * Always on: the large-screen chrome scale (--k on <html>),
  * the top bar's scrolled state, and one sweep of each skeleton in view.
  *
  * API (window.PV): toast(), setTheme(), theme(), reveal(root), tabs(root),
@@ -463,8 +463,8 @@
   /* ------------------------------------------------- large-screen scale */
 
   // Above 1440 x 900 the chrome is drawn k times larger (at most 1.6), the same
-  // formula as the head script of CHROME.md §1, which sets it before the first
-  // paint; here it follows the window.
+  // formula as the page's head script, which sets it before the first paint;
+  // here it follows the window.
   function scale() {
     const w = root.clientWidth || window.innerWidth;
     const k = Math.min(Math.max(Math.min(w / 1440, window.innerHeight / 900), 1), 1.6);

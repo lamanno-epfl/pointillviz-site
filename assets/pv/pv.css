@@ -1,9 +1,9 @@
 /* ==========================================================================
-   PointillViz design system · pv.css · v1 (2026-10-22)
+   PointillViz design system · pv.css
 
    One stylesheet for pointillviz.com, store.pointillviz.com and
-   docs.pointillviz.com. Source of truth: WEB/shared/pv/. Never edit a site's
-   assets/pv/ copy; run tools/sync.sh. Guide: WEB/shared/DESIGN_SYSTEM.md.
+   docs.pointillviz.com. Each site holds a copy in assets/pv/, synced from one
+   shared source: never edit a site's copy.
 
    1  Tokens: primitives             7  Layout
    2  Theme: dark (default)          8  Chrome: top bar, drawer, footer
@@ -20,7 +20,7 @@
 /* 1 · Tokens: primitives ================================================== */
 
 :root {
-  /* Ink: the dark grounds (app home + paper figures). */
+  /* Ink: the dark grounds. */
   --pv-ink-0: #06070D;
   --pv-ink-1: #0A0C18;
   --pv-ink-2: #10132A;
@@ -107,8 +107,8 @@
   --pv-measure: 68ch;
   --pv-topbar-h: 64px;
   /* Large screens. Above 1440 x 900 the chrome (top bar, footer, toasts) is
-     drawn --k times larger, at most 1.6 (2560 x 1440): the head script of
-     CHROME.md §1 sets --k before the first paint, pv.js keeps it on resize.
+     drawn --k times larger, at most 1.6 (2560 x 1440): a script in the page's
+     head sets --k before the first paint, pv.js keeps it on resize.
      --pv-topbar-block is the room the bar takes on screen (its height times
      --k): sticky parts sit under it, and anchors and focus land below it
      (--pv-scroll-offset, section 6). Use these, never --pv-topbar-h, outside
@@ -331,7 +331,7 @@
 
 
 /* 4 · Cases ===============================================================
-   Four kinds of data, four colours (braindev's gold/purple cases, extended).
+   Four kinds of data, four colours.
    Put data-case on any element; components read --pv-case and friends.
    The derived tokens are declared here, on the same element, so they follow
    the case (a token composed on :root would freeze the default). */
@@ -488,15 +488,15 @@ body {
   background-position: center;
 }
 
-/* The case tint under a stage (braindev's coloured halves). */
+/* The case tint under a stage. */
 .pv-case-wash { background-image: var(--pv-case-wash); }
 
 
 /* 8 · Chrome =============================================================== */
 
-/* Large screens: the chrome is drawn --k times larger (section 1, CHROME.md
-   §1), the same on every page of the three sites. The drawer needs no zoom:
-   it only opens under 760 px, where --k is 1. */
+/* Large screens: the chrome is drawn --k times larger (section 1), the same
+   on every page of the three sites. The drawer needs no zoom: it only opens
+   under 760 px, where --k is 1. */
 .pv-topbar,
 .pv-footer,
 .pv-toaster { zoom: var(--k); }
@@ -584,8 +584,11 @@ body {
   color: var(--pv-text-2);
   transition: color var(--pv-dur-hover) ease, background-color var(--pv-dur-hover) ease;
 }
-/* Tablets: the bar tightens, so that the four links, Paper's "Coming soon"
-   and the docs' theme toggle keep to one line from 760 px. */
+/* A link that is a mark (GitHub): the mark takes the link's colour, and the
+   link's aria-label names it. */
+.pv-topbar__nav a svg { flex: none; width: 18px; height: 18px; }
+/* Tablets: the bar tightens, so that the four links, the GitHub mark and the
+   docs' theme toggle keep to one line from 760 px. */
 @media (min-width: 760px) and (max-width: 1023.98px) {
   .pv-topbar__inner { gap: var(--pv-space-4); }
   .pv-topbar__nav a { padding-inline: 9px; }
@@ -755,6 +758,7 @@ body {
   font-weight: 500;
   letter-spacing: -0.01em;
 }
+.pv-drawer__name svg { flex: none; width: 20px; height: 20px; }
 .pv-drawer__nav a:is([aria-current="page"], [aria-current="true"]) .pv-drawer__name::after {
   content: "";
   width: 6px;
@@ -874,8 +878,8 @@ html.pv-scroll-lock { overflow: hidden; }
   .pv-footer__sites a:hover .pv-footer__host { color: var(--pv-link); }
 }
 .pv-footer__sites a:active .pv-footer__host { color: var(--pv-link); }
-/* The publication line (CHROME.md §5): "Preprint: Authors et al., bioRxiv ·
-   Coming soon", the last words a placeholder link. */
+/* The publication line: "Preprint: Authors et al., bioRxiv · Coming soon",
+   the last words a placeholder link. */
 .pv-footer__pub {
   grid-area: pub;
   max-width: 72ch;
@@ -917,7 +921,7 @@ html.pv-scroll-lock { overflow: hidden; }
 
 /* Phones without JavaScript: the menu button cannot open its drawer, so a
    <noscript> row of the sites' links takes its place under the bar
-   (CHROME.md §3; the head's <noscript> style hides the button). */
+   (the head's <noscript> style hides the button). */
 .pv-nojs-nav { display: none; }
 @media (max-width: 759.98px) {
   .pv-nojs-nav {
@@ -979,8 +983,8 @@ html.pv-scroll-lock { overflow: hidden; }
 .pv-muted { color: var(--pv-text-2); }
 .pv-faint { color: var(--pv-text-3); }
 
-/* braindev's gradient emphasis: the second line of one hero headline,
-   set in the product voice. Once per page. */
+/* Gradient emphasis: the second line of one hero headline, set in the
+   product voice. Once per page. */
 .pv-em-gradient {
   font-family: var(--pv-font-sans);
   font-weight: 500;
@@ -1105,8 +1109,7 @@ html.pv-scroll-lock { overflow: hidden; }
   text-transform: uppercase;
 }
 
-/* Citation button: braindev's gold → mint "Download data" button, kept for
-   the citation card only. */
+/* Citation button: a gold → mint gradient, for the citation card only. */
 .pv-btn--cite {
   --_bg: linear-gradient(100deg, #E9C46A 0%, #C9CF84 48%, #7FE3BF 100%);
   --_fg: #0A0C18;
@@ -1142,11 +1145,11 @@ html.pv-scroll-lock { overflow: hidden; }
   opacity: 0.72;
 }
 
-/* Placeholder links (data-placeholder): the "Coming soon" state is visible,
-   never a surprise, and pv.js answers the click with a toast. A button shows
-   it as a chip after its name, or under its name when it has a .pv-btn__stack
-   (then it takes no chip). Anywhere else, write <span class="pv-soon">Coming
-   soon</span>. */
+/* Placeholder links (data-placeholder): pv.js answers the click with a toast.
+   A button shows the "Coming soon" state as a chip after its name, or under
+   its name when it has a .pv-btn__stack (then it takes no chip). A link of
+   the top bar or the drawer (Paper) shows its name alone. Anywhere else,
+   write <span class="pv-soon">Coming soon</span>. */
 .pv-btn[data-placeholder]:not(.pv-btn--cite)::after { content: "Coming soon"; }
 .pv-btn[data-placeholder]:has(> .pv-btn__stack)::after { content: none; }
 .pv-btn[data-placeholder] .pv-btn__sub { color: var(--pv-text-3); opacity: 1; }
@@ -1163,19 +1166,6 @@ html.pv-scroll-lock { overflow: hidden; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-/* Paper in the top bar and the drawer. */
-.pv-topbar__nav a[data-placeholder]::after,
-.pv-drawer__nav a[data-placeholder] .pv-drawer__name::before {
-  content: "Coming soon";
-  font: 500 var(--pv-text-2xs) / 1 var(--pv-font-mono);
-  letter-spacing: var(--pv-track-cap);
-  padding: 3px 6px;
-  border-radius: var(--pv-radius-pill);
-  color: var(--pv-text-3);
-  border: 1px solid var(--pv-line);
-  white-space: nowrap;
-}
-.pv-drawer__nav a[data-placeholder] .pv-drawer__name::before { order: 2; }
 
 /* -- Eyebrow chip -------------------------------------------------------------
    One per page, in a hero, carrying real information (field · subject). */
@@ -1223,7 +1213,7 @@ html.pv-scroll-lock { overflow: hidden; }
   vertical-align: middle;
 }
 
-/* Corner label (braindev): case line in the case colour, meta line under it. */
+/* Corner label: case line in the case colour, meta line under it. */
 .pv-caselabel { display: grid; gap: 6px; font-family: var(--pv-font-mono); }
 .pv-caselabel__title {
   display: flex;
@@ -1255,7 +1245,7 @@ html.pv-scroll-lock { overflow: hidden; }
 .pv-caselabel--end .pv-caselabel__title { flex-direction: row-reverse; }
 
 /* -- Stat tiles ------------------------------------------------------------------
-   <dl class="pv-stats"><div class="pv-stat"><dt>Cells</dt><dd>135,232</dd></div></dl>
+   <dl class="pv-stats"><div class="pv-stat"><dt>Cells</dt><dd>…</dd></div></dl>
    The label is read first, the number is seen first. */
 
 .pv-stats {
@@ -1373,7 +1363,7 @@ a.pv-card:active, .pv-card--link:active { border-color: var(--pv-line-2); backgr
   color: var(--pv-text-3);
 }
 
-/* -- Citation card (braindev) ---------------------------------------------------- */
+/* -- Citation card --------------------------------------------------------------- */
 
 .pv-cite {
   display: grid;
@@ -1640,8 +1630,8 @@ a.pv-card:active, .pv-card--link:active { border-color: var(--pv-line-2); backgr
 
 /* <ol class="pv-gates"> of nine <li class="pv-gate" data-state="pass|advisory|fail|pending">.
    Nine in a row while every name fits on one line, else three rows of three,
-   so that no name breaks inside a word: the longest, "determinism" and
-   "no_mutation", are 77 px at 11 px, so nine columns need about 710 px. The
+   so that no name breaks inside a word: the longest, such as "no_mutation",
+   are 77 px at 11 px, so nine columns need about 710 px. The
    switch reads the strip's own width, not the screen's: each column's least
    width is a ninth of the strip above --pv-gates-break and a third under it
    (the clamp() flips on the sign of break - 100%). */
@@ -1885,7 +1875,7 @@ a.pv-card:active, .pv-card--link:active { border-color: var(--pv-line-2); backgr
 .pv-search__input::-webkit-search-decoration { -webkit-appearance: none; }
 .pv-search__input:hover { border-color: var(--pv-line-2); }
 .pv-search__input:focus { outline: none; }
-/* The system's 2 px ring and a solid accent edge (a soft halo alone measured
+/* The system's 2 px ring and a solid accent edge (a soft halo alone is
    2.7:1 on ink and 1.8:1 on paper). */
 .pv-search__input:focus-visible {
   outline: 2px solid var(--pv-focus);
@@ -2076,8 +2066,7 @@ a.pv-card:active, .pv-card--link:active { border-color: var(--pv-line-2); backgr
 }
 
 /* -- Numbered steps ------------------------------------------------------------------------------------
-   For real sequences only. Mint numbered points, as in the paper's figures,
-   joined by a dotted line. */
+   For real sequences only. Mint numbered points joined by a dotted line. */
 
 .pv-steps { display: grid; gap: var(--pv-space-6); margin: 0; padding: 0; list-style: none; counter-reset: pv-step; }
 .pv-steps > li {
@@ -2143,8 +2132,7 @@ a.pv-card:active, .pv-card--link:active { border-color: var(--pv-line-2); backgr
        <div class="pv-404__search">…</div>       (optional)
        <p class="pv-404__actions">…</p>
      </main>
-   The page needs Codystar (CHROME.md §1). The footer keeps to the foot of a
-   tall screen. */
+   The page needs Codystar. The footer keeps to the foot of a tall screen. */
 
 body:has(> .pv-404) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 .pv-404 {

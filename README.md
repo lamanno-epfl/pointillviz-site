@@ -53,7 +53,8 @@ facts the copy is allowed to state, and no dates for things that are not availab
 
 Links to things that do not exist yet are marked `href="#" data-placeholder="…"`; the page shows
 a "Coming soon" state (the design system's chip, or the line under a button's name) and the
-design system answers a click with a "Coming soon" note.
+design system answers a click with a "Coming soon" note. Paper in the top bar and the drawer
+shows its name alone. The bar's last link is the GitHub mark, to the PointillViz repository.
 
 | Placeholder | Where | When it is available |
 |---|---|---|
