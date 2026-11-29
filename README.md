@@ -17,7 +17,7 @@ code, no package manager.
 | `assets/js/home.js` | The homepage's behaviour: the hero's six cases, the workspace tabs, the clips, the tools, the section index |
 | `assets/js/pointcloud.js` | The hero's engine: the point cloud of real cells, drawn with WebGL2, no dependencies. Its options are documented at the top of the file |
 | `assets/data/hero/` | The hero's data: `manifest.json` (labels, colours, cameras, file layout), one `.bin` of particles per case, the tissue array's full-detail images (`tma-detail-*.webp`), and a still `poster-*.webp` per case for browsers without WebGL. The manifest is public, so it carries only what the page may show: no working notes, no cell shares or counts beyond the captions' |
-| `assets/media/` | Pictures and clips of the running app and of the paper's figures, `tools/` (the twelve tools' artwork) and `social-card.jpg` (the preview shown when a link to the site is shared) |
+| `assets/media/` | Pictures and clips of the running app and of the paper's figures, `tools/` (the twelve tools' artwork) and `social-card.jpg` (the preview shown when a link to the site is shared: the wordmark and its line over a dimmed field of tissue sections, 1200 × 630). `index.html` and `404.html` name it with `?v=`: raise that number when the picture changes, because apps keep a preview by its address |
 | `assets/pv/` | The shared PointillViz design system (`pv.css`, `pv.js`, logos, icons), identical on all three sites. **Do not edit it here**: change it at its source and copy it to the three sites together |
 | `CNAME` | The custom domain. GitHub Pages reads it, so leave it in place |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are, without a Jekyll build |
