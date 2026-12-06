@@ -53,12 +53,12 @@ facts the copy is allowed to state, and no dates for things that are not availab
 
 Links to things that do not exist yet are marked `href="#" data-placeholder="…"`; the page shows
 a "Coming soon" state (the design system's chip, or the line under a button's name) and the
-design system answers a click with a "Coming soon" note. Paper in the top bar and the drawer
-shows its name alone. The bar's last link is the GitHub mark, to the PointillViz repository.
+design system answers a click with a "Coming soon" note. Paper in the top bar and the drawer,
+the citation card's "Read the preprint" and the footer's DOI link to the preprint on bioRxiv. The
+bar's last link is the GitHub mark, to the PointillViz repository.
 
 | Placeholder | Where | When it is available |
 |---|---|---|
-| `data-placeholder="paper"` | Top bar and drawer (Paper), the citation card's "Read the preprint", the footer | Replace `href="#"` with the preprint's address, remove the attribute, and fill in the authors and the DOI in the citation card and the footer of `index.html` and `404.html`. The citation card sits at the end of the page while it is a placeholder; once the preprint is out it can move up, as on braindev |
 | `data-placeholder="code"` | Not on the homepage | The hero has two actions, "Browse the tools" (primary) and "Read the docs". Once the code is public, a "Get PointillViz" action can join them |
 
 ### Pictures and clips
