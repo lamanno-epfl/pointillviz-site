@@ -822,28 +822,40 @@ function initClips() {
   reduceMQ.addEventListener('change', () => vids.forEach(update));
 }
 
-/* The trailer is a still and one button, a link to the film. A press puts a <video> with the
- * same still in their place and starts it, so the film is fetched only then. A click that asks
- * for a new tab or window keeps the link's own behaviour. */
+/* The trailer is a cover and one button, a link to the film. A press starts a <video> under the
+ * cover (the button turns while it starts) and lifts the cover once the film plays, so the film
+ * is fetched only then. If it cannot start, or takes longer than 8 s, the cover lifts anyway
+ * onto the player's own controls. A click that asks for a new tab or window keeps the link's
+ * own behaviour. */
 function initTrailer() {
   const link = $('#tr-play');
   if (!link) return;
   link.addEventListener('click', (e) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    const still = $('img', link);
+    if (link.dataset.state) return;
+    link.dataset.state = 'loading';
     const v = document.createElement('video');
     v.className = 'tr__video';
     v.controls = true;
     v.playsInline = true;
     v.preload = 'auto';
-    if (still) v.poster = still.currentSrc || still.src;
     v.setAttribute('aria-label', link.dataset.title || 'Trailer');
     v.src = link.getAttribute('href');
-    link.replaceWith(v);
-    v.focus({ preventScroll: true });
+    link.before(v);
+    let lifted = false;
+    const lift = () => {
+      if (lifted) return;
+      lifted = true;
+      const focused = document.activeElement === link;
+      link.remove();
+      if (focused) v.focus({ preventScroll: true });
+    };
+    v.addEventListener('playing', lift, { once: true });
+    v.addEventListener('error', lift, { once: true });
+    setTimeout(lift, 8000);
     const p = v.play();
-    if (p && p.catch) p.catch(() => { /* the controls stay, to start it by hand */ });
+    if (p && p.catch) p.catch(lift);
   });
 }
 

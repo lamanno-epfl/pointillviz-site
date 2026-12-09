@@ -935,9 +935,11 @@ html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
 /* The film under the deck: as wide as the sections, and whole on screen when the section is
    scrolled to: under the bar and the page's 16px scroll padding, --tr-pad above the frame and
    20px below it (viewport units are zoomed with the section, hence the division by --k).
-   Until it is played it is a still and one button; home.js puts the <video> in their place
-   on the press, so the film's bytes are fetched only then. Without script the button is a
-   link to the file. */
+   Until it is played it is a cover drawn like the link preview: a still of the film at 45%
+   over the ink, a soft shade behind the words, the wordmark and its line, and one button.
+   On the press home.js starts the <video> under the cover and lifts the cover once the film
+   plays, so the film's bytes are fetched only then. Without script the button is a link to
+   the file. */
 .tr { --tr-pad: 36px; padding-top: var(--tr-pad); }
 .tr__frame {
   position: relative;
@@ -946,17 +948,18 @@ html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
   margin-inline: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  container-type: inline-size;               /* the cover's words scale with the frame */
   border: 1px solid var(--pv-line);
   border-radius: 20px;                       /* the deck's corners */
-  background: #05060B;
+  background: var(--pv-ink-0);
 }
 .tr__play {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  isolation: isolate;
   color: var(--pv-text);
   text-decoration: none;
+  background: var(--pv-ink-0);               /* hides the film while it starts underneath */
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -966,17 +969,39 @@ html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--pv-ease-out);
+  opacity: 0.45;
+  transition: opacity 400ms ease, transform 700ms var(--pv-ease-out);
 }
-/* a soft pool of the ground under the button, so it reads over any colour of the still */
-.tr__play::before {
+/* the soft shade behind the words */
+.tr__play::after {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: 0;
-  background: radial-gradient(ellipse 30% 26% at 50% 50%, rgba(5, 6, 11, 0.62), rgba(5, 6, 11, 0));
+  background: radial-gradient(ellipse 42% 38% at 50% 50%, rgba(6, 7, 13, 0.62) 30%, rgba(6, 7, 13, 0));
   pointer-events: none;
 }
+.tr__cover {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tr__logo { display: block; width: clamp(210px, 52%, 860px); height: auto; }
+.tr__tagline {
+  margin-top: clamp(8px, 2.2cqi, 30px);
+  padding-left: 0.22em;                      /* balances the tracking after the last letter */
+  font: 500 clamp(10px, 1.85cqi, 25px) / 1 var(--pv-font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--pv-cream);
+}
 .tr__btn {
+  margin-top: clamp(14px, 3.4cqi, 48px);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -994,6 +1019,7 @@ html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
   transition: transform var(--pv-dur-hover) var(--pv-ease-out), background-color var(--pv-dur-hover) ease, border-color var(--pv-dur-hover) ease;
 }
 .tr__icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: 46px;
@@ -1003,6 +1029,19 @@ html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
   color: #06070D;
 }
 .tr__icon svg { width: 20px; height: 20px; }
+/* while the film starts under the cover, the play mark is a turning ring */
+.tr__play[data-state="loading"] { cursor: progress; }
+.tr__play[data-state="loading"] .tr__icon svg { opacity: 0; }
+.tr__play[data-state="loading"] .tr__icon::after {
+  content: "";
+  position: absolute;
+  inset: 26%;
+  border: 2px solid rgba(6, 7, 13, 0.25);
+  border-top-color: #06070D;
+  border-radius: 50%;
+  animation: tr-turn 0.8s linear infinite;
+}
+@keyframes tr-turn { to { transform: rotate(1turn); } }
 .tr__len {
   font: 500 var(--pv-text-xs) / 1 var(--pv-font-mono);
   letter-spacing: 0.06em;
@@ -1014,7 +1053,7 @@ html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
 .tr__play:focus-visible .tr__btn { outline: 2px solid var(--pv-focus); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
   .tr__play:hover .tr__btn { background: rgba(6, 7, 13, 0.9); border-color: rgba(239, 230, 210, 0.4); transform: scale(1.03); }
-  .tr__play:hover .tr__poster { transform: scale(1.015); }
+  .tr__play:hover .tr__poster { opacity: 0.58; transform: scale(1.015); }
 }
 .tr__video {
   position: absolute;
@@ -1025,9 +1064,10 @@ html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
 }
 @media (max-width: 599.98px) {
   .tr__frame { border-radius: 14px; }
-  .tr__btn { gap: 10px; padding: 6px 16px 6px 6px; font-size: 0.9375rem; }
-  .tr__icon { width: 36px; height: 36px; }
-  .tr__icon svg { width: 16px; height: 16px; }
+  .tr__btn { gap: 8px; padding: 4px 13px 4px 4px; font-size: 0.8125rem; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5); }
+  .tr__icon { width: 28px; height: 28px; }
+  .tr__icon svg { width: 13px; height: 13px; }
+  .tr__len { font-size: 0.6875rem; }
 }
 
 /* ═════════════════════════ 2 · Workspace ════════════════════════════════ */
@@ -1933,6 +1973,7 @@ html:not(.js) .ex__lens[data-g="show"]:is(:hover, :focus-visible) ~ .ex__list[da
   .tr__btn,
   .sx__label { transition: none; }
   .tr__play:hover .tr__poster { transform: none; }
+  .tr__play[data-state="loading"] .tr__icon::after { animation: none; }
   .hx__tab.is-loading:not(.is-known) .hx__load { animation: none; transform: scaleX(0.35); }
   .hx__kit-peek rect { animation: none; opacity: 0.62; transform: none; }
   .hx__motion { display: none; }
