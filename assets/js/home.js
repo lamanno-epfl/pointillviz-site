@@ -7,7 +7,8 @@
  *   sits idle
  * 2 the workspace: tabs Data / Views / Analyses, arrow keys across the twelve pictures,
  *   a tab's pictures load when it is hovered, focused or chosen
- * 3 moving pictures: play when on screen, pause off screen, a pause button each
+ * 3 moving pictures: play when on screen, pause off screen, a pause button each; the trailer,
+ *   a still until it is played, fetched only then
  * 4 the 12 tools and the assistant's MCP tools
  * 5 the section index, entrances below the fold
  * 6 the address: #3d, #tissue-array, #multiomics, #assistant, #tool-store name a case; #data,
@@ -821,6 +822,31 @@ function initClips() {
   reduceMQ.addEventListener('change', () => vids.forEach(update));
 }
 
+/* The trailer is a still and one button, a link to the film. A press puts a <video> with the
+ * same still in their place and starts it, so the film is fetched only then. A click that asks
+ * for a new tab or window keeps the link's own behaviour. */
+function initTrailer() {
+  const link = $('#tr-play');
+  if (!link) return;
+  link.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const still = $('img', link);
+    const v = document.createElement('video');
+    v.className = 'tr__video';
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    if (still) v.poster = still.currentSrc || still.src;
+    v.setAttribute('aria-label', link.dataset.title || 'Trailer');
+    v.src = link.getAttribute('href');
+    link.replaceWith(v);
+    v.focus({ preventScroll: true });
+    const p = v.play();
+    if (p && p.catch) p.catch(() => { /* the controls stay, to start it by hand */ });
+  });
+}
+
 /* The Images tile: the H&E alone, then the fluorescence stains mixed over it, then the cells'
  * filled outlines on top, held, and back to the H&E. Its three pictures are frames of one
  * camera, so each fade equals the app switching its image layer or ramping its cell opacity.
@@ -1028,7 +1054,7 @@ function initHub() {
 function initIndex() {
   const nav = $('#sx');
   if (!nav) return;
-  const secs = ['#top', '#workspace', '#extend'].map((s) => $(s));
+  const secs = ['#top', '#trailer', '#workspace', '#extend'].map((s) => $(s));
   const dots = $$('.sx__dot', nav);
   const [up, down] = $$('.sx__step', nav);
   let at = -1;
@@ -1121,6 +1147,7 @@ function initAddress() {
 
 setTimeout(() => root.classList.add('hx-settled'), 700);
 initClips();
+initTrailer();
 initImages();
 initTabs();
 initTileKeys();

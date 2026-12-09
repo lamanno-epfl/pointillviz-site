@@ -255,6 +255,19 @@
       <div class="hx__tip" id="hx-tip" aria-hidden="true"><b><i></i><span></span></b></div>
     </section>
 
+    <!-- 1b · Trailer: a still and a play button; the film is fetched only when it is played -->
+    <section class="tr" id="trailer" aria-labelledby="tr-title">
+      <div class="pv-container pv-container--wide">
+        <h2 class="pv-sr-only" id="tr-title">Trailer</h2>
+        <div class="tr__frame" data-reveal>
+          <a class="tr__play" id="tr-play" href="assets/media/trailer.mp4" type="video/mp4" aria-label="Play the trailer, 1 minute 39 seconds" data-title="PointillViz trailer">
+            <img class="tr__poster" src="assets/media/trailer-poster-1440.webp" srcset="assets/media/trailer-poster-960.webp 960w, assets/media/trailer-poster-1440.webp 1440w, assets/media/trailer-poster-1920.webp 1920w" sizes="(max-height: 560px) 60vw, (min-width: 1440px) 88vw, 94vw" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+            <span class="tr__btn" aria-hidden="true"><span class="tr__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.5 4.1v11.8c0 .62.68 1 1.21.68l9.4-5.9a.8.8 0 0 0 0-1.36l-9.4-5.9A.8.8 0 0 0 6.5 4.1z"/></svg></span>Watch the trailer<span class="tr__len">1:39</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 2 · Workspace: data, views and analyses (Fig. 1a, b) -->
     <section class="wk" id="workspace" aria-labelledby="wk-title">
       <div class="pv-container pv-container--wide wk__inner" data-pv-tabs>
@@ -534,6 +547,7 @@ fdr        <span class="tk-t">bool</span>    <span class="tk-n">true</span></cod
     <button class="sx__step" type="button" data-dir="-1" aria-label="Previous section"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9"/></svg></button>
     <ol class="sx__list">
       <li><a class="sx__dot" href="#top" aria-current="true"><span class="sx__label">Overview</span></a></li>
+      <li><a class="sx__dot" href="#trailer"><span class="sx__label">Trailer</span></a></li>
       <li><a class="sx__dot" href="#workspace"><span class="sx__label">Workspace</span></a></li>
       <li><a class="sx__dot" href="#extend"><span class="sx__label">Extend</span></a></li>
     </ol>

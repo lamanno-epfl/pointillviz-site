@@ -1,7 +1,7 @@
 /* ==========================================================================
    pointillviz.com · the homepage
    Loads after assets/pv/pv.css and only adds this page's parts:
-   0 page scale  1 hero (the instrument)  2 workspace  3 extend
+   0 page scale  1 hero (the instrument)  1b trailer  2 workspace  3 extend
    4 how to cite  5 section index  6 motion  7 fallbacks
    Tokens come from pv.css; selectors stay one class deep where possible.
    ========================================================================== */
@@ -18,7 +18,7 @@
 :root { --dvw: 1vw; --pv-scroll-offset: 0px; }
 html { background: var(--pv-bg); scroll-padding-top: calc(var(--pv-topbar-block) + 16px); }
 body { overflow-x: clip; }
-.wk, .ex, .pub { zoom: var(--k); }
+.tr, .wk, .ex, .pub { zoom: var(--k); }
 
 /* ═════════════════════════════ 1 · Hero ═════════════════════════════════ */
 
@@ -930,6 +930,106 @@ html:not(.js) .sx__step,
 html:not(.js) .hx__focus { display: none; }
 html:not(.js) .wk__panel[hidden] { display: grid !important; margin-top: 14px; }
 
+/* ═════════════════════════ 1b · Trailer ═════════════════════════════════ */
+
+/* The film under the deck: as wide as the sections, and whole on screen when the section is
+   scrolled to: under the bar and the page's 16px scroll padding, --tr-pad above the frame and
+   20px below it (viewport units are zoomed with the section, hence the division by --k).
+   Until it is played it is a still and one button; home.js puts the <video> in their place
+   on the press, so the film's bytes are fetched only then. Without script the button is a
+   link to the file. */
+.tr { --tr-pad: 36px; padding-top: var(--tr-pad); }
+.tr__frame {
+  position: relative;
+  width: 100%;
+  width: min(100%, calc((100svh / var(--k, 1) - var(--pv-topbar-h) - var(--tr-pad) - 36px) * 16 / 9));
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--pv-line);
+  border-radius: 20px;                       /* the deck's corners */
+  background: #05060B;
+}
+.tr__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--pv-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.tr__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--pv-ease-out);
+}
+/* a soft pool of the ground under the button, so it reads over any colour of the still */
+.tr__play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 30% 26% at 50% 50%, rgba(5, 6, 11, 0.62), rgba(5, 6, 11, 0));
+  pointer-events: none;
+}
+.tr__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 22px 9px 9px;
+  border: 1px solid rgba(239, 230, 210, 0.24);
+  border-radius: var(--pv-radius-pill);
+  background: rgba(6, 7, 13, 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+  font: 600 1.0625rem / 1 var(--pv-font-sans);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: transform var(--pv-dur-hover) var(--pv-ease-out), background-color var(--pv-dur-hover) ease, border-color var(--pv-dur-hover) ease;
+}
+.tr__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--pv-mint);
+  color: #06070D;
+}
+.tr__icon svg { width: 20px; height: 20px; }
+.tr__len {
+  font: 500 var(--pv-text-xs) / 1 var(--pv-font-mono);
+  letter-spacing: 0.06em;
+  color: var(--pv-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.tr__play:active .tr__btn { transform: scale(var(--pv-press)); }
+.tr__play:focus-visible { outline: none; }
+.tr__play:focus-visible .tr__btn { outline: 2px solid var(--pv-focus); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .tr__play:hover .tr__btn { background: rgba(6, 7, 13, 0.9); border-color: rgba(239, 230, 210, 0.4); transform: scale(1.03); }
+  .tr__play:hover .tr__poster { transform: scale(1.015); }
+}
+.tr__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+@media (max-width: 599.98px) {
+  .tr__frame { border-radius: 14px; }
+  .tr__btn { gap: 10px; padding: 6px 16px 6px 6px; font-size: 0.9375rem; }
+  .tr__icon { width: 36px; height: 36px; }
+  .tr__icon svg { width: 16px; height: 16px; }
+}
+
 /* ═════════════════════════ 2 · Workspace ════════════════════════════════ */
 
 .wk { padding: clamp(56px, 9vh, 100px) 0 clamp(32px, 5vh, 52px); }
@@ -1829,7 +1929,10 @@ html:not(.js) .ex__lens[data-g="show"]:is(:hover, :focus-visible) ~ .ex__list[da
   .wk-tile__media > video,
   .ex__run-media > video,
   .hx__marks span,
+  .tr__poster,
+  .tr__btn,
   .sx__label { transition: none; }
+  .tr__play:hover .tr__poster { transform: none; }
   .hx__tab.is-loading:not(.is-known) .hx__load { animation: none; transform: scaleX(0.35); }
   .hx__kit-peek rect { animation: none; opacity: 0.62; transform: none; }
   .hx__motion { display: none; }
@@ -1838,7 +1941,7 @@ html:not(.js) .ex__lens[data-g="show"]:is(:hover, :focus-visible) ~ .ex__list[da
 /* ═════════════════════════════ 7 · Fallbacks ════════════════════════════ */
 
 @media (forced-colors: active) {
-  .hx__deck, .hx__tab, .wk-tile, .ex__grid, .ex__list, .sx__step { border: 1px solid CanvasText; }
+  .hx__deck, .hx__tab, .tr__frame, .tr__btn, .wk-tile, .ex__grid, .ex__list, .sx__step { border: 1px solid CanvasText; }
   .hx__tab[aria-selected="true"] { border-width: 3px; }
   .ex__lens-pic, .ex__word, .ex__list li::before, .sx__dot::before { forced-color-adjust: none; }
 }
